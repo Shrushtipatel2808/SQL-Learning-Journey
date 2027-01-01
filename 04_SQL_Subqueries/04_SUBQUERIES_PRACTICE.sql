@@ -181,6 +181,48 @@ WHERE e1.Salary > (
     WHERE e2.Department = e1.Department
 );
 
+-- Q17. Find the highest-paid employee
+-- in each department.
+SELECT *
+FROM `Db_1.employees_practice` AS e1
+WHERE e1.Salary = (
+    SELECT MAX(e2.Salary)
+    FROM `Db_1.employees_practice` AS e2
+    WHERE e2.Department = e1.Department
+);
+
+
+-- Q18. Find the youngest employee in each city.
+SELECT *
+FROM `Db_1.employees_practice` AS e1
+WHERE e1.Age = (
+    SELECT MIN(e2.Age)
+    FROM `Db_1.employees_practice` AS e2
+    WHERE e2.City = e1.City
+);
+
+
+-- Q19. Display each employee's name, salary,
+-- company average salary and salary difference
+-- from the company average.
+SELECT Name,
+       Salary,
+       (
+           SELECT AVG(Salary)
+           FROM `Db_1.employees_practice`
+       ) AS Company_Avg,
+       Salary - (
+           SELECT AVG(Salary)
+           FROM `Db_1.employees_practice`
+       ) AS Salary_Difference
+FROM `Db_1.employees_practice`;
+
+
+-- Q20. Find the department with the highest
+-- average salary.
+
+
+-- =====
 
 ========================================
 -- END OF SQL SUBQUERY PRACTICE QUESTIONS
