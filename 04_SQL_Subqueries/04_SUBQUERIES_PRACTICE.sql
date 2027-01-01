@@ -3,11 +3,8 @@
 -- MODULE 04: SQL SUBQUERIES
 -- Platform: Google BigQuery
 -- Dataset: employees_practice
--- Total Questions: 20
 -- =============================================
 
-
--- LEVEL 1: EASY
 
 -- Q1. Find employees earning more than the
 -- average salary.
@@ -56,9 +53,6 @@ WHERE Salary > (
     WHERE Name = 'Aarav'
 );
 
-
-
--- LEVEL 2: MEDIUM
 
 -- Q6. Find the second-highest distinct salary.
 SELECT MAX(Salary) AS Second_Highest_Salary
@@ -177,8 +171,6 @@ WHERE Department NOT IN (
 
 
 
--- LEVEL 3: ADVANCED
-
 -- Q16. Find employees earning more than the
 -- average salary of their own department.
 SELECT *
@@ -190,22 +182,6 @@ WHERE e1.Salary > (
 );
 
 
--- Q17. Find the highest-paid employee
--- in each department.
-
-
--- Q18. Find the youngest employee in each city.
-
-
--- Q19. Display each employee's name, salary,
--- company average salary and salary difference
--- from the company average.
-
-
--- Q20. Find the department with the highest
--- average salary.
-
-
--- =============================================
+========================================
 -- END OF SQL SUBQUERY PRACTICE QUESTIONS
 -- =============================================
