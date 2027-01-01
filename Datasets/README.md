@@ -1,48 +1,50 @@
 # SQL Practice Datasets
 
-This directory contains datasets used throughout my SQL learning journey using Google BigQuery.
+This directory contains relational datasets used
+throughout my SQL learning journey using Google BigQuery.
 
 ## Available Datasets
 
-| Dataset | Records | Columns | Format |
-|---------|---------|---------|--------|
-| [employees_practice.csv](employees_practice.csv) | 20 | 6 | CSV |
+| Dataset | Description |
+|---|---|
+| employees_practice.csv | Employee information |
+| departments.csv | Department, manager and budget details |
+| projects.csv | Project information |
+| employee_projects.csv | Employee-project assignments |
+| attendance.csv | Employee attendance records |
 
-## 01. Employee Dataset
+## Table Relationships
 
-### Dataset Information
+| Table 1 | Table 2 | Common Column |
+|---|---|---|
+| Employees | Departments | Department |
+| Employees | Attendance | EmpID |
+| Employees | Employee Projects | EmpID |
+| Employee Projects | Projects | ProjectID |
+| Departments | Projects | DeptID |
 
-- Dataset Name: employees_practice
-- Total Records: 20
-- Total Columns: 6
-- Platform: Google BigQuery
+## SQL Concepts Covered
 
-### Dataset Schema
-
-| Column Name | Data Type | Description |
-|-------------|-----------|-------------|
-| EmpID | STRING | Employee ID |
-| Name | STRING | Employee Name |
-| Department | STRING | Employee Department |
-| City | STRING | Employee Location |
-| Salary | INT64 | Employee Salary |
-| Age | INT64 | Employee Age |
-
-### Concepts Practiced
-
-- Data Selection and Filtering
-- Sorting and Ordering
+- SQL Basics
 - Aggregate Functions
 - GROUP BY and HAVING
-- Conditional Statements
-- Conditional Aggregation
-- Data Analysis
+- SQL Joins
+- Subqueries
+- Multiple Table Joins
+- Data Cleaning
+- Feature Engineering
+- Data Preparation for AI/ML
 
-### Related Modules
+## Tools Used
 
-- [SQL Basics](../01_SQL_Basics/)
-- [Aggregate Functions](../02_Aggregate_Functions/)
+- Google BigQuery
+- SQL
+- GitHub
+- CSV Datasets
 
 ## Purpose
 
-These datasets support hands-on SQL practice and help develop data analysis and problem-solving skills.
+These datasets are designed for hands-on SQL practice,
+data analysis, and machine learning data preparation.
+
+All datasets contain sample data for educational purposes.
