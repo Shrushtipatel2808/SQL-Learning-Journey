@@ -1,4 +1,4 @@
-# Chapter 05: SQL Joins
+# Chapter 03: SQL Joins
 
 ## Overview
 
