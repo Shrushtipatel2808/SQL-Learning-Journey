@@ -84,14 +84,38 @@ WHERE Salary < (
 
 -- Q8. Find employees earning more than the
 -- average salary of the IT department.
+SELECT *
+FROM `Db_1.employees_practice`
+WHERE Salary > (
+    SELECT AVG(Salary)
+    FROM `Db_1.employees_practice`
+    WHERE Department = 'IT'
+);
+
 
 
 -- Q9. Find employees working in the same
 -- department as Riya, excluding Riya.
+SELECT *
+FROM `Db_1.employees_practice`
+WHERE Department = (
+    SELECT Department
+    FROM `Db_1.employees_practice`
+    WHERE Name = 'Riya'
+)
+AND Name != 'Riya';
 
 
 -- Q10. Find employees living in the same city
 -- as Kabir, excluding Kabir.
+SELECT *
+FROM `Db_1.employees_practice`
+WHERE City = (
+    SELECT City
+    FROM `Db_1.employees_practice`
+    WHERE Name = 'Kabir'
+)
+AND Name != 'Kabir';
 
 
 -- Q11. Find employees working in departments
