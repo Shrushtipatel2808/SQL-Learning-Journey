@@ -120,22 +120,60 @@ AND Name != 'Kabir';
 
 -- Q11. Find employees working in departments
 -- having more than 4 employees.
+SELECT *
+FROM `Db_1.employees_practice`
+WHERE Department IN (
+    SELECT Department
+    FROM `Db_1.employees_practice`
+    GROUP BY Department
+    HAVING COUNT(*) > 4
+);
 
 
 -- Q12. Find employees living in cities having
 -- more than 5 employees.
+SELECT *
+FROM `Db_1.employees_practice`
+WHERE City IN (
+    SELECT City
+    FROM `Db_1.employees_practice`
+    GROUP BY City
+    HAVING COUNT(*) > 5
+);
+
 
 
 -- Q13. Find employees earning less than the
 -- average salary of the Finance department.
+SELECT *
+FROM `Db_1.employees_practice`
+WHERE Salary < (
+    SELECT AVG(Salary)
+    FROM `Db_1.employees_practice`
+    WHERE Department = 'Finance'
+);
 
 
 -- Q14. Find departments whose average salary
--- is greater than the overall average salary.
+-- is greater than the overall average salary
+SELECT Department
+FROM `Db_1.employees_practice`
+GROUP BY Department
+HAVING AVG(Salary) > (
+    SELECT AVG(Salary)
+    FROM `Db_1.employees_practice`
+);
 
 
 -- Q15. Find employees working in departments
 -- that have no employees in Pune.
+SELECT *
+FROM `Db_1.employees_practice`
+WHERE Department NOT IN (
+    SELECT Department
+    FROM `Db_1.employees_practice`
+    WHERE City = 'Pune'
+);
 
 
 
