@@ -1,0 +1,8 @@
+ProjectID,ProjectName,DeptID,ProjectBudget
+P001,Churn Prediction,1,150000
+P002,Sales Forecasting,3,120000
+P003,Employee Analytics,2,90000
+P004,Risk Analysis,4,180000
+P005,Recommendation System,1,200000
+P006,Campaign Analytics,5,100000
+P007,Fraud Detection,4,160000
