@@ -218,12 +218,6 @@ SELECT Name,
 FROM `Db_1.employees_practice`;
 
 
--- Q20. Find the department with the highest
--- average salary.
-
-
--- =====
-
 ========================================
 -- END OF SQL SUBQUERY PRACTICE QUESTIONS
 -- =============================================
