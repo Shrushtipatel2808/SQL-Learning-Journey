@@ -181,6 +181,13 @@ WHERE Department NOT IN (
 
 -- Q16. Find employees earning more than the
 -- average salary of their own department.
+SELECT *
+FROM `Db_1.employees_practice` AS e1
+WHERE e1.Salary > (
+    SELECT AVG(e2.Salary)
+    FROM `Db_1.employees_practice` AS e2
+    WHERE e2.Department = e1.Department
+);
 
 
 -- Q17. Find the highest-paid employee
