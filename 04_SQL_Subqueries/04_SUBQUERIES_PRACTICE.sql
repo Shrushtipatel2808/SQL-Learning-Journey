@@ -11,28 +11,75 @@
 
 -- Q1. Find employees earning more than the
 -- average salary.
+SELECT *
+FROM `Db_1.employees_practice`
+WHERE Salary > (
+    SELECT AVG(Salary)
+    FROM `Db_1.employees_practice`
+);
 
 
 -- Q2. Find the employee with the highest salary.
+SELECT *
+FROM `Db_1.employees_practice`
+WHERE Salary = (
+    SELECT MAX(Salary)
+    FROM `Db_1.employees_practice`
+);
 
 
 -- Q3. Find the employee with the lowest salary.
+SELECT *
+FROM `Db_1.employees_practice`
+WHERE Salary = (
+    SELECT MIN(Salary)
+    FROM `Db_1.employees_practice`
+);
 
 
 -- Q4. Find employees older than the average age
 -- of all employees.
+SELECT *
+FROM `Db_1.employees_practice`
+WHERE Age > (
+    SELECT AVG(Age)
+    FROM `Db_1.employees_practice`
+);
 
 
 -- Q5. Find employees earning more than Aarav.
+SELECT *
+FROM `Db_1.employees_practice`
+WHERE Salary > (
+    SELECT Salary
+    FROM `Db_1.employees_practice`
+    WHERE Name = 'Aarav'
+);
 
 
 
 -- LEVEL 2: MEDIUM
 
 -- Q6. Find the second-highest distinct salary.
+SELECT MAX(Salary) AS Second_Highest_Salary
+FROM `Db_1.employees_practice`
+WHERE Salary < (
+    SELECT MAX(Salary)
+    FROM `Db_1.employees_practice`
+);
 
 
 -- Q7. Find the third-highest distinct salary.
+SELECT MAX(Salary) AS Third_Highest_Salary
+FROM `Db_1.employees_practice`
+WHERE Salary < (
+    SELECT MAX(Salary) AS Second_Highest_Salary
+    FROM `Db_1.employees_practice`
+    WHERE Salary < (
+        SELECT MAX(Salary) AS Highest_Salary
+        FROM `Db_1.employees_practice`
+    )
+);
 
 
 -- Q8. Find employees earning more than the
