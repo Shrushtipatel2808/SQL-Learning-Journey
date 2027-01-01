@@ -1,1 +1,95 @@
 
+-- =============================================
+-- MODULE 04: SQL SUBQUERIES
+-- Platform: Google BigQuery
+-- Dataset: employees_practice
+-- Total Questions: 20
+-- =============================================
+
+
+-- LEVEL 1: EASY
+
+-- Q1. Find employees earning more than the
+-- average salary.
+
+
+-- Q2. Find the employee with the highest salary.
+
+
+-- Q3. Find the employee with the lowest salary.
+
+
+-- Q4. Find employees older than the average age
+-- of all employees.
+
+
+-- Q5. Find employees earning more than Aarav.
+
+
+
+-- LEVEL 2: MEDIUM
+
+-- Q6. Find the second-highest distinct salary.
+
+
+-- Q7. Find the third-highest distinct salary.
+
+
+-- Q8. Find employees earning more than the
+-- average salary of the IT department.
+
+
+-- Q9. Find employees working in the same
+-- department as Riya, excluding Riya.
+
+
+-- Q10. Find employees living in the same city
+-- as Kabir, excluding Kabir.
+
+
+-- Q11. Find employees working in departments
+-- having more than 4 employees.
+
+
+-- Q12. Find employees living in cities having
+-- more than 5 employees.
+
+
+-- Q13. Find employees earning less than the
+-- average salary of the Finance department.
+
+
+-- Q14. Find departments whose average salary
+-- is greater than the overall average salary.
+
+
+-- Q15. Find employees working in departments
+-- that have no employees in Pune.
+
+
+
+-- LEVEL 3: ADVANCED
+
+-- Q16. Find employees earning more than the
+-- average salary of their own department.
+
+
+-- Q17. Find the highest-paid employee
+-- in each department.
+
+
+-- Q18. Find the youngest employee in each city.
+
+
+-- Q19. Display each employee's name, salary,
+-- company average salary and salary difference
+-- from the company average.
+
+
+-- Q20. Find the department with the highest
+-- average salary.
+
+
+-- =============================================
+-- END OF SQL SUBQUERY PRACTICE QUESTIONS
+-- =============================================
