@@ -1,9 +1,11 @@
+
 -- ==================================================
 -- CHAPTER 03: SQL JOINS
+-- TOPIC 01: INNER JOIN
 -- ==================================================
 -- Platform : Google BigQuery
 -- Dataset  : Db_1
--- Level    : Beginner to Advanced
+-- Level    : Beginner to Intermediate
 -- Goal     : SQL for Data Science and AI/ML
 -- ==================================================
 
@@ -13,25 +15,10 @@
 -- ==================================================
 
 -- 01. INNER JOIN
--- 02. LEFT JOIN
--- 03. RIGHT JOIN
--- 04. FULL OUTER JOIN
--- 05. CROSS JOIN
--- 06. SELF JOIN
--- 07. MULTIPLE TABLE JOINS
--- 08. JOIN WITH WHERE
--- 09. JOIN WITH GROUP BY AND HAVING
--- 10. JOIN WITH SUBQUERIES
--- 11. JOIN ON MULTIPLE COLUMNS
--- 12. JOIN WITH NULL VALUES
--- 13. ANTI JOIN
--- 14. ONE-TO-ONE RELATIONSHIPS
--- 15. ONE-TO-MANY RELATIONSHIPS
--- 16. MANY-TO-MANY RELATIONSHIPS
--- 17. DUPLICATE RECORDS HANDLING
--- 18. JOIN VS UNION
--- 19. JOIN VS SUBQUERY
--- 20. BASIC JOIN OPTIMIZATION
+-- 02. Table Aliases
+-- 03. Joining Two Tables
+-- 04. INNER JOIN with WHERE
+-- 05. Filtering Joined Records
 
 
 -- ==================================================
@@ -48,9 +35,6 @@
 
 -- Table 4: attendance
 
--- Optional Table 5: employee_projects
--- Used for advanced many-to-many relationships.
-
 
 -- ==================================================
 -- TABLE RELATIONSHIPS
@@ -62,24 +46,27 @@
 
 -- employees_practice.EmpID = attendance.EmpID
 
--- Optional advanced relationships:
--- employees_practice.EmpID = employee_projects.EmpID
--- employee_projects.ProjectID = projects.ProjectID
-
 
 -- ==================================================
--- TOPIC 01: INNER JOIN
+-- CONCEPT: INNER JOIN
 -- ==================================================
 
 -- Definition:
--- INNER JOIN returns records that satisfy the
--- matching condition between two tables.
+-- INNER JOIN returns only matching records
+-- from two or more tables.
 
 -- Syntax:
 -- SELECT columns
 -- FROM table1
 -- INNER JOIN table2
 -- ON table1.column = table2.column;
+
+-- Key Points:
+-- 1. Returns matching records only.
+-- 2. Unmatched records are excluded.
+-- 3. ON specifies the joining condition.
+-- 4. Aliases make queries shorter and readable.
+-- 5. WHERE filters the joined records.
 
 
 -- ==================================================
@@ -88,15 +75,16 @@
 
 -- Q1. Display employee name, department
 -- and department manager.
+
 SELECT e.Name, e.Department, d.Manager
 FROM `Db_1.employees_practice` AS e
 INNER JOIN `Db_1.departments` AS d
 ON e.Department = d.Department;
 
 
-
 -- Q2. Display employee name, salary
 -- and department budget.
+
 SELECT e.Name, e.Salary, d.Budget
 FROM `Db_1.employees_practice` AS e
 INNER JOIN `Db_1.departments` AS d
@@ -105,6 +93,7 @@ ON e.Department = d.Department;
 
 -- Q3. Display employee ID, name, department
 -- and department ID.
+
 SELECT e.EmpID, e.Name, e.Department, d.DeptID
 FROM `Db_1.employees_practice` AS e
 INNER JOIN `Db_1.departments` AS d
@@ -113,6 +102,7 @@ ON e.Department = d.Department;
 
 -- Q4. Display employee name, attendance date
 -- and attendance status.
+
 SELECT e.Name, a.Date, a.Status
 FROM `Db_1.employees_practice` AS e
 INNER JOIN `Db_1.attendance` AS a
@@ -121,6 +111,7 @@ ON e.EmpID = a.EmpID;
 
 -- Q5. Display project name and its
 -- department name.
+
 SELECT p.ProjectName, d.Department
 FROM `Db_1.projects` AS p
 INNER JOIN `Db_1.departments` AS d
@@ -133,6 +124,7 @@ ON p.DeptID = d.DeptID;
 
 -- Q6. Display IT employees along with
 -- their department manager.
+
 SELECT e.Name, e.Department, d.Manager
 FROM `Db_1.employees_practice` AS e
 INNER JOIN `Db_1.departments` AS d
@@ -142,6 +134,7 @@ WHERE e.Department = 'IT';
 
 -- Q7. Display employees earning more than
 -- 50000 along with their manager name.
+
 SELECT e.Name, e.Salary, d.Manager
 FROM `Db_1.employees_practice` AS e
 INNER JOIN `Db_1.departments` AS d
@@ -151,6 +144,7 @@ WHERE e.Salary > 50000;
 
 -- Q8. Display employees from Ahmedabad
 -- along with their department budget.
+
 SELECT e.Name, e.City, e.Department, d.Budget
 FROM `Db_1.employees_practice` AS e
 INNER JOIN `Db_1.departments` AS d
@@ -160,6 +154,7 @@ WHERE e.City = 'Ahmedabad';
 
 -- Q9. Display employee name and attendance
 -- date for employees marked Present.
+
 SELECT e.Name, a.Date
 FROM `Db_1.employees_practice` AS e
 INNER JOIN `Db_1.attendance` AS a
@@ -169,6 +164,7 @@ WHERE a.Status = 'Present';
 
 -- Q10. Display project names belonging
 -- to the Finance department.
+
 SELECT p.ProjectName, d.Department
 FROM `Db_1.projects` AS p
 INNER JOIN `Db_1.departments` AS d
@@ -177,70 +173,27 @@ WHERE d.Department = 'Finance';
 
 
 -- ==================================================
--- LEVEL 3: JOIN WITH AGGREGATE FUNCTIONS
+-- LEARNING OUTCOMES
 -- ==================================================
 
--- Q11. Display department name, manager
--- and total number of employees.
-
-
--- Q12. Display department name, manager
--- and average employee salary.
-
-
--- Q13. Display employee name and total
--- attendance records for each employee.
-
-
--- Q14. Display employee name and total
--- attendance hours worked.
-
-
--- Q15. Display departments having more
--- than 4 employees along with manager name.
+-- 1. Understood INNER JOIN fundamentals.
+-- 2. Identified common columns between tables.
+-- 3. Used table aliases.
+-- 4. Combined data from relational tables.
+-- 5. Applied WHERE conditions with INNER JOIN.
+-- 6. Practiced employee and department analysis.
 
 
 -- ==================================================
--- LEVEL 4: ADVANCED INNER JOIN
+-- PRACTICE SUMMARY
 -- ==================================================
 
--- Q16. Display employee name, department,
--- manager and attendance status
--- using three tables.
-
-
--- Q17. Display employee name, department
--- and projects belonging to their department
--- using three tables.
-
-
--- Q18. Display department name, manager
--- and highest employee salary.
-
-
--- Q19. Display employees earning more than
--- the company average salary along with
--- their department manager.
-
-
--- Q20. Display employee ID, name, department,
--- salary, manager and total attendance hours
--- to prepare an employee analytics dataset.
-
+-- Total Questions     : 10
+-- Completed Questions : 10
+-- Beginner Questions  : 5
+-- Intermediate        : 5
+-- Status              : COMPLETED
 
 -- ==================================================
 -- END OF TOPIC 01: INNER JOIN
--- ==================================================
-
-
--- ==================================================
--- TOPIC 02: LEFT JOIN
--- ==================================================
-
--- Practice questions will be added after
--- completing INNER JOIN.
-
-
--- ==================================================
--- LEARNING STATUS: IN PROGRESS
 -- ==================================================
