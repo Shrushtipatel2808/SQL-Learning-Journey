@@ -173,6 +173,73 @@ WHERE d.Department = 'Finance';
 
 
 -- ==================================================
+-- LEVEL 3: INNER JOIN WITH AGGREGATE FUNCTIONS
+-- ==================================================
+
+
+-- Q11. Display department name, manager
+-- and total number of employees.
+
+SELECT e.Department, d.Manager,
+       COUNT(e.EmpID) AS TotalEmployees
+FROM `Db_1.employees_practice` AS e
+INNER JOIN `Db_1.departments` AS d
+ON e.Department = d.Department
+GROUP BY e.Department, d.Manager;
+
+
+-- Q12. Display department name, manager
+-- and average employee salary.
+
+SELECT e.Department, d.Manager,
+       AVG(e.Salary) AS AvgSalary
+FROM `Db_1.employees_practice` AS e
+INNER JOIN `Db_1.departments` AS d
+ON e.Department = d.Department
+GROUP BY e.Department, d.Manager;
+
+
+-- Q13. Display employee name and total
+-- attendance records for each employee.
+
+SELECT e.Name,
+       COUNT(*) AS TotalAttendance
+FROM `Db_1.employees_practice` AS e
+INNER JOIN `Db_1.attendance` AS a
+ON e.EmpID = a.EmpID
+GROUP BY e.EmpID, e.Name;
+
+
+-- Q14. Display employee name and total
+-- attendance hours worked.
+
+SELECT e.Name,
+       SUM(a.HoursWorked) AS TotalHours
+FROM `Db_1.employees_practice` AS e
+INNER JOIN `Db_1.attendance` AS a
+ON e.EmpID = a.EmpID
+GROUP BY e.EmpID, e.Name;
+
+
+-- Q15. Display departments having more
+-- than 4 employees along with manager name.
+
+SELECT e.Department, d.Manager,
+       COUNT(e.EmpID) AS TotalEmployees
+FROM `Db_1.employees_practice` AS e
+INNER JOIN `Db_1.departments` AS d
+ON e.Department = d.Department
+GROUP BY e.Department, d.Manager
+HAVING COUNT(e.EmpID) > 4;
+
+
+-- ==================================================
+-- END OF LEVEL 3
+-- ==================================================
+
+
+
+-- ==================================================
 -- LEARNING OUTCOMES
 -- ==================================================
 
